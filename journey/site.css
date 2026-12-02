@@ -22,6 +22,8 @@ header nav { gap: 22px; }
 .station-panel .build-line { display: flex; flex-wrap: wrap; column-gap: .2em; font: 400 italic 24px/1.2 'Source Serif 4',serif; margin: 0; }
 .project-list { list-style: none; padding: 0; margin: 0; }
 .project-list li { padding: 14px 0; border-top: 1px solid #73836d77; }
+.project-list .project-preview { display: block; max-width: 200px; margin-bottom: 10px; }
+.project-list .project-preview img { display: block; width: 100%; height: auto; }
 .project-list h3 { font: 400 19px/1.2 'Source Serif 4',serif; margin: 0 0 7px; }
 .classification { display: inline-block; border: 1px solid #73836d; padding: 2px 6px; font-size: 10px; line-height: 1.4; }
 .project-list p { font-size: 12px; line-height: 1.5; margin: 7px 0 2px; }

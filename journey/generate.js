@@ -44,6 +44,7 @@ export const generatedPages = {
   'index.html': sharedNav(portfolio, 'home').replaceAll('https://ethan-lam.com/projects/', 'https://ethan-lam.com/'),
   'explore/index.html': sharedNav(home, 'explore'),
   'projects/destinations.html': all.replace('</head>', '<link rel="stylesheet" href="/eportfolio/scroll.css"></head>'),
+  'projects/led-pwm/index.html': sharedNav(readFileSync(new URL('../projects/led-pwm/index.html', import.meta.url), 'utf8'), 'led-pwm'),
   'projects/index.html': portfolio
 };
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

@@ -10,10 +10,29 @@ export const graphics = {
 };
 
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
-export const previewAssets = id => graphics[id] ? [800, 1600].map(width => `assets/graphics/${graphics[id][0]}-${width}.webp`) : [];
+const projectCovers = {
+  'led-pwm': {
+    small: 'assets/projects/led-pwm/led-card-768.webp', smallWidth: 768,
+    full: 'assets/projects/led-pwm/led-card.webp', width: 1536, height: 1024,
+    alt: 'Illustrative image of a red LED glowing on a breadboard.'
+  }
+};
+
+function preview(id) {
+  if (Object.hasOwn(projectCovers, id)) return projectCovers[id];
+  if (!Object.hasOwn(graphics, id)) return;
+  const [name, alt] = graphics[id];
+  return { small: `assets/graphics/${name}-800.webp`, smallWidth: 800, full: `assets/graphics/${name}-1600.webp`, width: 1600, height: 1000, alt };
+}
+
+export function previewAssets(id) {
+  const asset = preview(id);
+  return asset ? [asset.small, asset.full] : [];
+}
+
 export function previewPicture(id, sizes = '(max-width: 899px) 100vw, 50vw', imageClass = '') {
-  const graphic = graphics[id];
-  if (!graphic) return '';
-  const [name, alt] = graphic, base = `/assets/graphics/${name}`;
-  return `<picture class="project-preview"><source type="image/webp" srcset="${base}-800.webp 800w, ${base}-1600.webp 1600w" sizes="${escape(sizes)}"><img src="${base}-800.webp" width="1600" height="1000" alt="${escape(alt)}"${imageClass ? ` class="${imageClass}"` : ''} loading="lazy" decoding="async"></picture>`;
+  const asset = preview(id);
+  if (!asset) return '';
+  const { small, smallWidth, full, width, height, alt } = asset;
+  return `<picture class="project-preview"><source type="image/webp" srcset="/${small} ${smallWidth}w, /${full} ${width}w" sizes="${escape(sizes)}"><img src="/${small}" width="${width}" height="${height}" alt="${escape(alt)}"${imageClass ? ` class="${imageClass}"` : ''} loading="lazy" decoding="async"></picture>`;
 }

@@ -7,13 +7,14 @@ import { portfolioNav, escape } from '../eportfolio/pages.js';
 
 const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 test('every public page has static shared navigation and appropriate current page', () => {
-  for (const [file,current] of [['index.html','home'],['explore/index.html','explore'],['projects/index.html','projects'],['projects/destinations.html','projects'],['about/index.html','about'],['career/index.html','career']]) {
+  for (const [file,current] of [['index.html','home'],['explore/index.html','explore'],['projects/index.html','projects'],['projects/destinations.html','projects'],['projects/led-pwm/index.html','led-pwm'],['about/index.html','about'],['career/index.html','career'],['experiments/scroll/index.html','experiments']]) {
     const html = read(file);
     assert.ok(html.includes(portfolioNav(current)), file);
-    assert.equal((portfolioNav(current).match(/aria-current="page"/g) || []).length, current === 'explore' ? 0 : 1);
+    assert.equal((portfolioNav(current).match(/aria-current="page"/g) || []).length, ['explore','experiments'].includes(current) ? 0 : 1);
     assert.ok(html.includes('/eportfolio/site.css'));
     if (!['index.html','explore/index.html','projects/index.html'].includes(file)) assert.ok(html.includes('class="eportfolio-page'), file);
   }
+  assert.match(portfolioNav('led-pwm'), /<a href="\/projects\/#projects">Projects<\/a><a href="\/projects\/led-pwm\/" aria-current="page">ECE Project<\/a><a href="\/projects\/#contact">Contact<\/a>/);
   assert.ok(!portfolioNav('missing').includes('aria-current'));
   assert.equal(escape('<>&\'"'), '&lt;&gt;&amp;&#39;&quot;');
 });

@@ -3,7 +3,7 @@ import { careerTimeline } from './features.js';
 
 export const escape = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 export function portfolioNav(current) {
-  return `<nav class="eportfolio-nav" aria-label="ePortfolio">${[['home','Home','/'],['about','About','/about/'],['career','Career Goals','/career/'],['projects','Projects','/projects/#projects'],['contact','Contact','/projects/#contact']].map(([id,title,href]) => `<a href="${href}"${current === id ? ' aria-current="page"' : ''}>${title}</a>`).join('')}</nav>`;
+  return `<nav class="eportfolio-nav" aria-label="ePortfolio">${[['home','Home','/'],['about','About','/about/'],['career','Career Goals','/career/'],['projects','Projects','/projects/#projects'],['led-pwm','ECE Project','/projects/led-pwm/'],['contact','Contact','/projects/#contact']].map(([id,title,href]) => `<a href="${href}"${current === id ? ' aria-current="page"' : ''}>${title}</a>`).join('')}</nav>`;
 }
 
 const page = (id, title, body) => `<!doctype html>

@@ -27,10 +27,25 @@ test('eight approved responsive previews cover all static lists and available ov
     assert.equal((html.match(/data-scroll-gallery/g) || []).length, 1);
     assert.equal((html.match(/data-scroll-marquee/g) || []).length, 1);
     assert.ok(html.includes('<p data-scroll-ink>'));
-    assert.equal(galleryProjects.length, 5);
+    assert.equal(galleryProjects.length, 6);
     galleryProjects.forEach(project => assert.ok(html.includes(`href="${project.links[0].href}"`)));
   }
   assert.equal(previewPicture('unknown'), '');
+});
+
+test('the LED PWM project leads the gallery and uses the illustrative cover across listings', () => {
+  assert.equal(galleryProjects[0].id, 'led-pwm');
+  const cover = previewPicture('led-pwm', '(max-width: 899px) 100vw, 520px');
+  assert.match(cover, /led-card-768\.webp 768w, \/assets\/projects\/led-pwm\/led-card\.webp 1536w/);
+  assert.match(cover, /width="1536" height="1024" alt="Illustrative image of a red LED/);
+  for (const path of ['index.html', 'projects/index.html']) {
+    const gallery = read(path).match(/<!-- project-gallery:start -->([\s\S]+?)<!-- project-gallery:end -->/)[1];
+    assert.ok(gallery.includes(cover), path);
+    assert.ok(gallery.includes('href="/projects/led-pwm/">LED Brightness Control Using PWM'), path);
+    assert.ok(read(path).includes(previewPicture('led-pwm', '(max-width: 899px) 100vw, 380px')), path);
+  }
+  assert.ok(read('projects/destinations.html').includes(previewPicture('led-pwm', '(max-width: 899px) 100vw, 380px')));
+  assert.ok(read('explore/index.html').includes(previewPicture('led-pwm', '200px')));
 });
 
 test('primary effects have readable static copy, future goal labels and only opt-in desktop pinning', () => {
