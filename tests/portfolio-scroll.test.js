@@ -33,11 +33,11 @@ test('eight approved responsive previews cover all static lists and available ov
   assert.equal(previewPicture('unknown'), '');
 });
 
-test('the LED PWM project leads the gallery and uses the illustrative cover across listings', () => {
+test('the LED PWM project leads the gallery and uses the Wokwi circuit cover across listings', () => {
   assert.equal(galleryProjects[0].id, 'led-pwm');
   const cover = previewPicture('led-pwm', '(max-width: 899px) 100vw, 520px');
-  assert.match(cover, /led-card-768\.webp 768w, \/assets\/projects\/led-pwm\/led-card\.webp 1536w/);
-  assert.match(cover, /width="1536" height="1024" alt="Illustrative image of a red LED/);
+  assert.match(cover, /wokwi-cover-768\.webp 768w, \/assets\/projects\/led-pwm\/wokwi-cover\.webp 960w/);
+  assert.match(cover, /width="960" height="600" alt="Wokwi simulation showing a Raspberry Pi Pico wired to a red LED and resistor\."/);
   for (const path of ['index.html', 'projects/index.html']) {
     const gallery = read(path).match(/<!-- project-gallery:start -->([\s\S]+?)<!-- project-gallery:end -->/)[1];
     assert.ok(gallery.includes(cover), path);
