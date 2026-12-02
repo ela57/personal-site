@@ -39,3 +39,6 @@
   .eportfolio-reading { padding-top: 36px; font-size: 17px; }
   .resume-pdf { min-height: 620px; }
 }
+@media(max-width:359px) {
+  header .eportfolio-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

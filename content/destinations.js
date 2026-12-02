@@ -42,7 +42,8 @@ function renderProjectList(items, labs) {
     const lab = !labs && labDefinitions.find(lab => lab.projectId === project.id);
     const action = lab ? 'Enter lab' : 'Open';
     const href = lab ? `/explore/#/lab/${lab.id}/encounter` : projectHref(project, labs);
-    return `<li>${labs ? previewPicture(project.id, '(max-width: 899px) 100vw, 380px') : ''}<h3>${escapeHtml(project.title)}</h3><span class="classification">${escapeHtml(project.label)}</span><p>${escapeHtml(project.needsContent ? 'Content needed' : project.summary)}</p>${project.needsContent ? '' : `<a ${lab ? `data-lab-link="${lab.id}" ` : ''}href="${escapeHtml(href)}" aria-label="${action}: ${escapeHtml(project.title)}">${action} <span aria-hidden="true">↗</span></a>`}</li>`;
+    const picture = labs ? previewPicture(project.id, '(max-width: 899px) 100vw, 380px') : project.id === 'led-pwm' ? previewPicture(project.id, '200px') : '';
+    return `<li>${picture}<h3>${escapeHtml(project.title)}</h3><span class="classification">${escapeHtml(project.label)}</span><p>${escapeHtml(project.needsContent ? 'Content needed' : project.summary)}</p>${project.needsContent ? '' : `<a ${lab ? `data-lab-link="${lab.id}" ` : ''}href="${escapeHtml(href)}" aria-label="${action}: ${escapeHtml(project.title)}">${action} <span aria-hidden="true">↗</span></a>`}</li>`;
   }).join('\n');
 }
 
