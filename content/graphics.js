@@ -12,9 +12,9 @@ export const graphics = {
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
 const projectCovers = {
   'led-pwm': {
-    small: 'assets/projects/led-pwm/led-card-768.webp', smallWidth: 768,
-    full: 'assets/projects/led-pwm/led-card.webp', width: 1536, height: 1024,
-    alt: 'Illustrative image of a red LED glowing on a breadboard.'
+    small: 'assets/projects/led-pwm/wokwi-cover-768.webp', smallWidth: 768,
+    full: 'assets/projects/led-pwm/wokwi-cover.webp', width: 960, height: 600,
+    alt: 'Wokwi simulation showing a Raspberry Pi Pico wired to a red LED and resistor.'
   }
 };
 
