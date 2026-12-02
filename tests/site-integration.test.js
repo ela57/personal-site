@@ -62,7 +62,7 @@ test('unknown/empty station lists and unsafe text have safe presentation', () =>
 });
 
 test('forest scenery remains without a destination card or empty entrance lists', () => {
-  assert.equal(projects.length, 14);
+  assert.equal(projects.length, 15);
   assert.ok(!projects.some(project => project.id === 'forest-lake'));
   assert.ok(!destinations.some(station => station.projects.includes('forest-lake')));
   for (const path of ['index.html', 'explore/index.html', 'projects/index.html', 'projects/destinations.html']) {

@@ -4,6 +4,19 @@ import { previewAssets } from './graphics.js';
 // Destination keys are content identifiers, not newly implemented hash routes.
 export const projects = [
   {
+    id: "led-pwm", title: "LED Brightness Control Using PWM", destination: "led-pwm",
+    label: "Illustrative simulation",
+    summary: "An embedded systems exploration investigating how pulse-width modulation can control LED brightness through changes in digital signal timing.",
+    body: [
+      "I used a Raspberry Pi Pico, a red LED, a 330-ohm resistor, and MicroPython for my Georgia Tech ECE 1100 Individual Discovery Project.",
+      "The Wokwi serial output reports calculated voltages rather than physical measurements."
+    ],
+    links: [{ title: "Case study and PWM demo", href: "/projects/led-pwm/" }],
+    assets: ["assets/projects/led-pwm/circuit.svg"],
+    dataSources: [{ repo: "personal-site", path: "projects/led-pwm/index.html" }, { repo: "personal-site", path: "projects/led-pwm/pwm.js" }],
+    needsContent: false
+  },
+  {
     id: "renderer", title: "Software renderer", destination: "renderer",
     label: "Illustrative simulation",
     summary: "A small 3D renderer I wrote in Python, plus a version you can try in the browser.",
