@@ -3,10 +3,11 @@
 .pwm-page [hidden] { display: none; }
 .pwm-intro { margin-bottom: clamp(44px, 8vw, 84px); }
 .pwm-intro .pwm-kicker { margin: 30px 0 12px; color: var(--blue); }
-.pwm-kicker, .pwm-note, .pwm-jumps, .pwm-page figcaption, .pwm-tech {
+.pwm-kicker, .pwm-note, .pwm-jumps, .pwm-page figcaption, .pwm-tech, .pwm-grading {
   font-size: .875rem;
 }
 .pwm-intro h1 { max-width: 18ch; margin-bottom: 16px; text-wrap: initial; }
+.pwm-intro .pwm-course { margin-bottom: 4px; color: var(--blue); }
 .pwm-intro .pwm-subtitle { font-size: clamp(19px, 3vw, 25px); color: var(--ink-2); margin-bottom: 18px; }
 .pwm-jumps { display: flex; flex-wrap: wrap; gap: 0 22px; }
 .pwm-jumps a, .pwm-resources a { display: inline-flex; align-items: center; min-height: 44px; }
@@ -15,20 +16,19 @@
 
 .pwm-section { border-top: 1px solid var(--rule-strong); padding-top: 25px; }
 .pwm-section + .pwm-section { margin-top: clamp(44px, 7vw, 76px); }
+.pwm-section .pwm-grading { color: var(--blue); margin-bottom: 8px; }
 .pwm-section h2 { margin: 0 0 20px; }
-.pwm-tech { margin-bottom: 24px; }
-.pwm-tech dt { color: var(--blue); }
+.pwm-tech { color: var(--ink-3); }
 .pwm-page figcaption { margin-top: 10px; color: var(--ink-3); }
 .pwm-media { margin-bottom: 24px; }
 .pwm-media img { max-width: 100%; height: auto; }
-#wokwi img { width: auto; max-height: none; }
-.pwm-media .pwm-placeholder {
-  display: grid;
-  place-items: center;
-  min-height: clamp(110px, 23vw, 212px);
-  padding: 20px;
-  border: 1px dashed var(--rule-strong);
-  text-align: center;
+.pwm-evidence { margin: 32px 0 0; }
+.pwm-evidence a { display: block; width: fit-content; }
+.pwm-evidence span { display: inline-block; padding: 11px 0 0; font-size: .875rem; }
+#wokwi { max-width: 760px; }
+.pwm-circuit { display: grid; align-items: center; gap: 0 clamp(20px, 5vw, 56px); }
+@media (min-width: 760px) {
+  .pwm-circuit { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
 }
 .pwm-stages > li + li { margin-top: 32px; }
 .pwm-code {
@@ -50,6 +50,15 @@
 .pwm-controls label { font-size: 1rem; }
 .pwm-controls label span { display: block; font-variant-numeric: tabular-nums; color: var(--blue); }
 .pwm-controls input { width: 100%; min-height: 44px; accent-color: var(--blue); margin: 0; }
+.pwm-reset {
+  justify-self: start;
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 0 16px;
+  border: 1px solid var(--rule-strong);
+  font-size: .875rem;
+}
+.pwm-reset:hover { border-color: var(--blue); color: var(--blue); }
 .pwm-instrument { display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: end; gap: clamp(12px, 3vw, 34px); margin: 26px 0; }
 .pwm-led-figure { text-align: center; }
 .pwm-led { width: 100%; }
@@ -63,7 +72,7 @@
   }
 }
 .pwm-trace-body { display: flex; gap: 8px; align-items: stretch; }
-.pwm-trace svg, .pwm-comparison svg { flex: 1; min-width: 0; height: clamp(70px, 15vw, 122px); overflow: visible; }
+.pwm-trace svg { flex: 1; min-width: 0; height: clamp(70px, 15vw, 122px); overflow: visible; }
 .pwm-levels { display: flex; flex-direction: column; justify-content: space-between; color: var(--ink-3); font-size: .75rem; }
 .pwm-trace figcaption { display: flex; justify-content: space-between; gap: 8px; font-variant-numeric: tabular-nums; }
 .pwm-grid, .pwm-signal { fill: none; vector-effect: non-scaling-stroke; }
@@ -78,12 +87,10 @@
 .pwm-table caption { text-align: left; margin-bottom: 8px; color: var(--blue); }
 .pwm-table th, .pwm-table td { border-bottom: 1px solid var(--rule-strong); padding: 10px clamp(3px, 1vw, 10px); }
 .pwm-table td { white-space: nowrap; }
-.pwm-comparison { margin-top: 32px; }
-.pwm-comparison div { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; font-size: .875rem; }
-.pwm-comparison span { width: 4ch; }
-.pwm-comparison svg { height: 32px; background: #192620; }
-.pwm-skills { columns: 2 265px; column-gap: 32px; }
-.pwm-skills li { break-inside: avoid; }
+.pwm-skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 20px 36px; }
+.pwm-skills div { border-top: 1px solid var(--rule-strong); padding-top: 12px; }
+.pwm-skills dt { font: 500 22px/1.3 var(--serif); margin-bottom: 6px; }
+.pwm-skills dd { color: var(--ink-2); }
 
 @media (max-width: 520px) {
   .pwm-instrument { grid-template-columns: 52px minmax(0, 1fr); }
