@@ -15,7 +15,7 @@ export function waveformPath(duty) {
   return `M0 12H${pulseWidth}V88H100V12H${100 + pulseWidth}V88H200V12H${200 + pulseWidth}V88H300`;
 }
 
-function mountDemo(root) {
+export function mountDemo(root) {
   const select = id => root.querySelector(`#${id}`);
   const dutyInput = select('duty');
   const frequencyInput = select('frequency');
@@ -43,30 +43,13 @@ function mountDemo(root) {
   }
 
   root.addEventListener('input', update);
+  select('pwm-reset').addEventListener('click', () => {
+    dutyInput.value = dutyInput.defaultValue;
+    frequencyInput.value = frequencyInput.defaultValue;
+    update();
+  });
   update();
   root.querySelector('.pwm-controls').hidden = false;
 }
 
-function mountScreenshot(figure) {
-  const img = figure.querySelector('img');
-  const caption = figure.querySelector('figcaption');
-  const observer = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return;
-    observer.disconnect();
-    img.addEventListener('load', () => {
-      img.width = img.naturalWidth;
-      img.height = img.naturalHeight;
-      img.hidden = false;
-      caption.classList.remove('pwm-placeholder');
-      caption.textContent = 'Wokwi circuit simulation — the serial monitor shows calculated GPIO voltages.';
-    }, { once: true });
-    img.loading = 'eager';
-    img.src = img.dataset.src;
-  }, { rootMargin: '300px 0px' });
-  observer.observe(figure);
-}
-
-if (typeof document !== 'undefined') {
-  mountDemo(document.querySelector('[data-pwm-demo]'));
-  mountScreenshot(document.querySelector('#wokwi'));
-}
+if (typeof document !== 'undefined') mountDemo(document.querySelector('[data-pwm-demo]'));

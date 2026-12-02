@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { calculatePwm, waveformPath } from '../projects/led-pwm/pwm.js';
+import { calculatePwm, waveformPath, mountDemo } from '../projects/led-pwm/pwm.js';
 import { categoryProjects, projectHref } from '../content/destinations.js';
 
 test('LED PWM is listed as a dedicated case study in Projects', () => {
@@ -32,4 +32,37 @@ test('waveform shows three periods, including steady LOW and HIGH at the limits'
   assert.equal(waveformPath(.25), 'M0 12H25V88H100V12H125V88H200V12H225V88H300');
   assert.equal(waveformPath(.75), 'M0 12H75V88H100V12H175V88H200V12H275V88H300');
   assert.equal(waveformPath(1), 'M0 12H300');
+});
+
+test('reset restores the original sliders, readings, LED and waveform', () => {
+  const controls = { hidden: true };
+  const nodes = new Map();
+  const root = new EventTarget();
+  root.querySelector = selector => {
+    if (selector === '.pwm-controls') return controls;
+    if (!nodes.has(selector)) {
+      const node = Object.assign(new EventTarget(), {
+        setAttribute(key, value) { this[key] = value; }
+      });
+      Object.defineProperty(node, 'valueAsNumber', { get() { return Number(this.value); } });
+      nodes.set(selector, node);
+    }
+    return nodes.get(selector);
+  };
+  const get = id => root.querySelector(`#${id}`);
+  for (const [id, value] of [['duty', '50'], ['frequency', '1000']]) Object.assign(get(id), { value, defaultValue: value });
+  Object.assign(get('led-light'), { style: { setProperty() {} }, classList: { toggle() {} } });
+  get('waveform').ownerSVGElement = { setAttribute() {} };
+  mountDemo(root);
+  assert.equal(controls.hidden, false);
+  get('duty').value = '25';
+  get('frequency').value = '1';
+  root.dispatchEvent(new Event('input'));
+  assert.equal(get('voltage').textContent, '0.825 V');
+  assert.equal(get('period').textContent, '1000 ms');
+  get('pwm-reset').dispatchEvent(new Event('click'));
+  assert.deepEqual([get('duty').value, get('frequency').value], ['50', '1000']);
+  assert.deepEqual(['voltage', 'period', 'high', 'low', 'current'].map(id => get(id).textContent), ['1.65 V', '1 ms', '0.5 ms', '0.5 ms', '1.97 mA']);
+  assert.equal(get('led-light').opacity, .5);
+  assert.equal(get('waveform').d, waveformPath(.5));
 });

@@ -6,13 +6,12 @@ export const projects = [
   {
     id: "led-pwm", title: "LED Brightness Control Using PWM", destination: "led-pwm",
     label: "Illustrative simulation",
-    summary: "An embedded systems exploration investigating how pulse-width modulation can control LED brightness through changes in digital signal timing.",
+    summary: "Exploring the relationship between digital signals and electronic hardware.",
     body: [
-      "I used a Raspberry Pi Pico, a red LED, a 330-ohm resistor, and MicroPython for my Georgia Tech ECE 1100 Individual Discovery Project.",
-      "The Wokwi serial output reports calculated voltages rather than physical measurements."
+      "For my ECE Discovery Project, I explored how microcontrollers use digital electrical signals to control electronic components. My objective was to design an LED brightness controller using a Raspberry Pi Pico and pulse-width modulation (PWM)."
     ],
     links: [{ title: "Case study and PWM demo", href: "/projects/led-pwm/" }],
-    assets: ["assets/projects/led-pwm/circuit.svg"],
+    assets: ["assets/projects/led-pwm/circuit.svg", "assets/projects/led-pwm/wokwi-simulation.png", "assets/projects/led-pwm/breadboard-reference.webp"],
     dataSources: [{ repo: "personal-site", path: "projects/led-pwm/index.html" }, { repo: "personal-site", path: "projects/led-pwm/pwm.js" }],
     needsContent: false
   },
