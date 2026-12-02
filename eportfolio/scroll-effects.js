@@ -9,8 +9,8 @@ export function inkWords(element) {
   element.replaceChildren(...words.flatMap((word, i) => i ? [document.createTextNode(' '), word] : [word]));
   return words;
 }
-export function paintInk(words, p, lead = 6) {
-  words.forEach((word, index) => { word.style.opacity = .2 + .8 * clamp(p * (words.length + lead) - index); });
+export function paintInk(words, p, lead = 6, floor = .2) {
+  words.forEach((word, index) => { word.style.opacity = floor + (1 - floor) * clamp(p * (words.length + lead) - index); });
 }
 export function inkRange(top, paragraphTop, paragraphHeight, viewportHeight) {
   const start = Math.max(0, top - viewportHeight);

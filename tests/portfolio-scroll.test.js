@@ -82,6 +82,9 @@ test('shared effects retain bounded ink/stack/path end states and opposite marqu
   const words = Array.from({ length: 3 }, () => ({ style: {} }));
   paintInk(words, 0); assert.ok(words.every(word => word.style.opacity === .2));
   paintInk(words, 1); assert.ok(words.every(word => word.style.opacity === 1));
+  paintInk(words, .5, 0, .75);
+  assert.equal(words[0].style.opacity, 1);
+  assert.equal(words.at(-1).style.opacity, .75);
   paintInk([], 1);
   assert.ok(advanceMarquee(0, 16, 1) > advanceMarquee(0, 16, 0));
   assert.match(marqueeTransform(100, 500, 0, 0), /translateX\(-100px\)/);

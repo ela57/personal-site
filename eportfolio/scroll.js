@@ -5,7 +5,7 @@ import { welcomePalette } from './palette.js';
 const root = document.documentElement;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const desktop = matchMedia('(min-width: 900px)');
-const ink = [...document.querySelectorAll('[data-scroll-ink]')].map(element => ({ element, words: inkWords(element), panel: element.closest('.welcome-block') }));
+const ink = [...document.querySelectorAll('[data-scroll-ink]')].map(element => ({ element, words: inkWords(element), panel: element.closest('.welcome-block'), floor: Number(element.dataset.scrollInk) || undefined }));
 const gallery = document.querySelector('[data-scroll-gallery]');
 const track = gallery?.querySelector('.portfolio-gallery-track');
 const marquee = document.querySelector('[data-scroll-marquee]');
@@ -60,9 +60,9 @@ function render(time, scroll) {
   velocity += (instantaneous - velocity) * (1 - Math.exp(-dt / 110));
   lastScroll = scroll; lastTime = time;
   if (reduced.matches) return;
-  for (const { words, panel, range } of ink) {
+  for (const { words, panel, range, floor } of ink) {
     const p = progress(scroll, range.start, range.distance);
-    paintInk(words, p, 0);
+    paintInk(words, p, 0, floor);
     if (panel) {
       const palette = welcomePalette(p);
       panel.style.setProperty('--welcome-background', `rgb(${palette.background.join(', ')})`);
@@ -89,8 +89,8 @@ function render(time, scroll) {
 
 function preferenceChange() {
   root.classList.toggle('motion-reduced', reduced.matches);
-  ink.forEach(({ words, panel }) => {
-    paintInk(words, reduced.matches ? 1 : 0, 0);
+  ink.forEach(({ words, panel, floor }) => {
+    paintInk(words, reduced.matches ? 1 : 0, 0, floor);
     panel?.style.removeProperty('--welcome-background');
     panel?.style.removeProperty('--welcome-ink');
   });

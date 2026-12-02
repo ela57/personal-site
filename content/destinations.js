@@ -6,13 +6,13 @@ export const destinations = [
   { id: 'entrance', name: 'Lakeside entrance', subtitle: 'Scroll to follow the shoreline.', projects: [] },
   { id: 'observatory', name: 'Observatory', subtitle: 'Quantitative research', projects: ['vol', 'strategy', 'strategy-simulation', 'portfolio-manager'] },
   { id: 'archive', name: 'Archive', subtitle: 'Data and research', projects: ['data-universe', 'human-interaction'] },
-  { id: 'workshop', name: 'Workshop', subtitle: 'Graphics, hardware and analysis labs', projects: ['renderer', 'thermal', 'scomp', 'palletizer-fsm', 'malware-research'] },
+  { id: 'workshop', name: 'Workshop', subtitle: 'Graphics, hardware and analysis labs', projects: ['renderer', 'thermal', 'led-pwm', 'scomp', 'palletizer-fsm', 'malware-research'] },
   { id: 'clearing', name: 'Clearing', subtitle: 'Games and experiments', projects: ['chess', 'poker', 'chess-buddies'] },
   { id: 'overlook', name: 'Overlook', subtitle: 'About and contact', projects: [] }
 ];
 
 export const categories = [
-  { id: 'projects', name: 'Projects', projects: ['renderer', 'thermal', 'data-universe', 'scomp', 'palletizer-fsm'] },
+  { id: 'projects', name: 'Projects', projects: ['renderer', 'thermal', 'led-pwm', 'data-universe', 'scomp', 'palletizer-fsm'] },
   { id: 'research-labs', name: 'Research & labs', projects: ['vol', 'strategy', 'strategy-simulation', 'chess', 'poker', 'human-interaction', 'malware-research'] },
   { id: 'leadership-experience', name: 'Leadership & experience', projects: ['portfolio-manager', 'chess-buddies'] }
 ];
