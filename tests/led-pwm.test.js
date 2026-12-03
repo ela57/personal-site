@@ -1,11 +1,19 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { calculatePwm, waveformPath, mountDemo } from '../projects/led-pwm/pwm.js';
 import { categoryProjects, projectHref } from '../content/destinations.js';
 
 test('LED PWM is listed as a dedicated case study in Projects', () => {
   const project = categoryProjects('projects').find(({ id }) => id === 'led-pwm');
   assert.equal(projectHref(project), '/projects/led-pwm/');
+});
+
+test('the breadboard reference links to the full-size portrait and describes the photo', () => {
+  const html = readFileSync(new URL('../projects/led-pwm/index.html', import.meta.url), 'utf8');
+  const figure = html.match(/<figure[^>]* id="breadboard">[\s\S]*?<\/figure>/)?.[0];
+  assert.ok(figure);
+  assert.match(figure, /href="(\/assets\/projects\/led-pwm\/breadboard-reference\.webp)" target="_blank" rel="noopener">\s*<img src="\1" width="1080" height="1386"[^>]*alt="Raspberry Pi Pico on a breadboard with a lit red LED and jumper wires\."/);
 });
 
 test('PWM readings match the theoretical table at 1 kHz', () => {
