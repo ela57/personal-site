@@ -25,6 +25,7 @@
 .pwm-evidence { margin: 32px 0 0; }
 .pwm-evidence a { display: block; width: fit-content; }
 .pwm-evidence span { display: inline-block; padding: 11px 0 0; font-size: .875rem; }
+#breadboard img { max-height: 560px; width: auto; }
 #wokwi { max-width: 760px; }
 .pwm-circuit { display: grid; align-items: center; gap: 0 clamp(20px, 5vw, 56px); }
 @media (min-width: 760px) {
