@@ -11,7 +11,7 @@ export const projects = [
       "For my ECE Discovery Project, I explored how microcontrollers use digital electrical signals to control electronic components. My objective was to design an LED brightness controller using a Raspberry Pi Pico and pulse-width modulation (PWM)."
     ],
     links: [{ title: "Case study and PWM demo", href: "/projects/led-pwm/" }],
-    assets: [...previewAssets('led-pwm'), "assets/projects/led-pwm/circuit.svg", "assets/projects/led-pwm/wokwi-simulation.png", "assets/projects/led-pwm/breadboard-reference.webp"],
+    assets: [...previewAssets('led-pwm'), "assets/projects/led-pwm/circuit.svg", "assets/projects/led-pwm/wokwi-simulation.png", "assets/projects/led-pwm/breadboard-prototype.webp"],
     dataSources: [{ repo: "personal-site", path: "projects/led-pwm/index.html" }, { repo: "personal-site", path: "projects/led-pwm/pwm.js" }],
     needsContent: false
   },
